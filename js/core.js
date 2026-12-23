@@ -11,7 +11,7 @@ const sample=(a,n,r)=>shuffle(a,r).slice(0,n);
 
 /* ---------- lưu tiến độ ---------- */
 const KEY='hsk9';
-const blank=()=>({v:1,lv:1,persona:'',srs:{},days:{},exams:[],done:{},py:true,rate:.9,theme:'',fs:1,goal:20,draft:null});
+const blank=()=>({v:1,lv:1,persona:'',srs:{},days:{},exams:[],done:{},py:true,rate:.9,theme:'',fs:1,goal:20,draft:null,mode:'',path:{}});
 let S=blank();
 try{S=Object.assign(blank(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Trình duyệt không cho lưu tiến độ.')}}

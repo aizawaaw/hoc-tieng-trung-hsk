@@ -13,19 +13,23 @@ const ICONS = {
   review: '<path fill="#ffe066" d="M12 3a6 6 0 00-3.5 10.9V16h7v-2.1A6 6 0 0012 3z"/><path d="M9.5 19h5M10.6 21.5h2.8"/>',
   progress: '<rect fill="#69db7c" x="3.5" y="12" width="4.4" height="8.5" rx="1"/><rect fill="#4dabf7" x="9.8" y="7" width="4.4" height="13.5" rx="1"/><rect fill="#ff8787" x="16.1" y="3.5" width="4.4" height="17" rx="1"/>',
   start: '<circle fill="#ffd8d8" cx="12" cy="12" r="8.5"/><path fill="#ff6b6b" d="M15.8 8.2l-2.2 5.4-5.4 2.2 2.2-5.4z"/>',
+  path: '<path fill="none" d="M5 20.500c9 0 1-7 8-7 5 0 5-3.5 2-5"/><path fill="#ff9eb0" d="M9 3.500l6 2.5-6 2.500z"/><path d="M9 3.500v8"/><circle fill="#ffd166" cx="5" cy="20" r="1.8"/>',
   menu: '<path d="M4 7h16M4 12h16M4 17h16"/>'
 };
 const icon = n => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
-const NAV = [['', 'home', 'Trang chủ'], ['vocab', 'vocab', 'Từ vựng'], ['listen', 'listen', 'Luyện nghe'], ['speak', 'speak', 'Luyện nói'], ['read', 'read', 'Luyện đọc'], ['write', 'write', 'Luyện viết'], ['grammar', 'grammar', 'Ngữ pháp'], ['pinyin', 'pinyin', 'Pinyin'], ['exam', 'exam', 'Thi thử HSK'], ['review', 'review', 'Ôn tập'], ['progress', 'progress', 'Tiến độ']];
-$('#nav').innerHTML = NAV.map(([h, i, t]) => `<a href="#/${h}">${icon(i)}<span>${t}</span>${h == 'review' ? '<em id="dueN" hidden></em>' : ''}</a>`).join('');
-$('#tabbar').innerHTML = [['', 'home', 'Trang chủ'], ['vocab', 'vocab', 'Từ vựng'], ['listen', 'listen', 'Nghe'], ['exam', 'exam', 'Thi thử']].map(([h, i, t]) => `<a href="#/${h}">${icon(i)}<span>${t}</span></a>`).join('') + `<button id="menu" aria-expanded="false" aria-controls="side">${icon('menu')}<span>Thêm</span></button>`;
+/* phần tử thứ tư: f chỉ hiện khi mở đủ mục, s chỉ hiện ở giao diện gọn */
+const NAV = [['', 'path', 'Lộ trình', 'ms'], ['', 'home', 'Trang chủ', 'mf'], ['path', 'path', 'Lộ trình', 'mf'], ['vocab', 'vocab', 'Từ vựng'], ['listen', 'listen', 'Luyện nghe'], ['speak', 'speak', 'Luyện nói'], ['read', 'read', 'Luyện đọc'], ['write', 'write', 'Luyện viết'], ['grammar', 'grammar', 'Ngữ pháp'], ['pinyin', 'pinyin', 'Pinyin', ''], ['exam', 'exam', 'Thi thử HSK'], ['review', 'review', 'Ôn tập'], ['progress', 'progress', 'Tiến độ']];
+const only = (h, m) => m ?? (['review', 'progress'].includes(h) ? '' : 'mf');
+$('#nav').innerHTML = NAV.map(([h, i, t, m]) => `<a href="#/${h}" class="${only(h, m)}">${icon(i)}<span>${t}</span>${h == 'review' ? '<em id="dueN" hidden></em>' : ''}</a>`).join('') + '<button class="lnk ms" id="more">Mở tất cả mục</button>';
+$('#more').onclick = () => { setMode('full'); route(); toast('Đã mở tất cả mục.'); };
+$('#tabbar').innerHTML = [['', 'path', 'Lộ trình', 'ms'], ['review', 'review', 'Ôn tập', 'ms'], ['pinyin', 'pinyin', 'Pinyin', 'ms'], ['', 'home', 'Trang chủ'], ['vocab', 'vocab', 'Từ vựng'], ['listen', 'listen', 'Nghe'], ['exam', 'exam', 'Thi thử']].map(([h, i, t, m]) => `<a href="#/${h}" class="${only(h, m)}">${icon(i)}<span>${t}</span></a>`).join('') + `<button id="menu" aria-expanded="false" aria-controls="side">${icon('menu')}<span>Thêm</span></button>`;
 
 const drawer = o => { document.body.classList.toggle('drawer', o); $('#menu').setAttribute('aria-expanded', o); };
-$('#menu').onclick = () => { const o = !document.body.classList.contains('drawer'); drawer(o); if (o) $('#nav a').focus(); };
+$('#menu').onclick = () => { const o = !document.body.classList.contains('drawer'); drawer(o); if (o) $$('#nav a').find(a => a.offsetParent)?.focus(); };
 $('#shade').onclick = () => drawer(false);
 /* gọi mỗi khi đổi trang: đánh dấu mục đang mở và số từ cần ôn */
 function navState(name) {
-  drawer(false);
+  drawer(false); document.body.classList.toggle('simple', mode() != 'full'); document.body.classList.toggle('hi', !mode() && !name);
   $$('#nav a,#tabbar a').forEach(a => { const n = a.getAttribute('href').split('/')[1] || ''; if (n == name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   const d = due().length, b = $('#dueN'); b.hidden = !d; b.textContent = d > 99 ? '99+' : d;
 }
