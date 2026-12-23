@@ -54,7 +54,7 @@ const plain=p=>p.normalize('NFD').replace(/[\u0300\u0301\u0304\u030c]/g,'').norm
 
 /* ---------- giọng đọc ---------- */
 const TTS={voices:[],f:null,m:null,run:0,
- load(){if(!('speechSynthesis'in window))return;const v=speechSynthesis.getVoices().filter(x=>/^zh([-_](CN|Hans)|$)/i.test(x.lang)||/cmn/i.test(x.lang));this.voices=v;const g=r=>v.find(x=>r.test(x.name));this.f=g(/xiaoxiao|xiaoyi/i)||g(/huihui|yaoyao|tingting|普通话|google/i)||v[0]||null;this.m=g(/yunxi|yunjian|yunyang/i)||g(/kangkang/i)||this.f;document.documentElement.classList.toggle('novoice',!v.length)},
+ load(){if(!('speechSynthesis'in window))return;const v=speechSynthesis.getVoices().filter(x=>/^zh([-_](CN|Hans)|$)/i.test(x.lang)||/cmn/i.test(x.lang));this.voices=v;const g=r=>v.find(x=>r.test(x.name));this.f=g(/xiaoxiao|xiaoyi|晓晓|晓伊/i)||g(/huihui|yaoyao|tingting|普通话|google/i)||v[0]||null;this.m=g(/yunxi|yunjian|yunyang|云希|云健|云扬/i)||g(/kangkang/i)||this.f;document.documentElement.classList.toggle('novoice',!v.length)},
  get ok(){return this.voices.length>0},
  stop(){this.run++;if('speechSynthesis'in window)speechSynthesis.cancel()},
  say(text,{rate=S.rate,who=''}={}){return new Promise(res=>{if(!this.ok)return res(false);const u=new SpeechSynthesisUtterance(text);const v=who=='男'?this.m:this.f;u.voice=v;u.lang='zh-CN';u.rate=rate;if(this.m===this.f)u.pitch=who=='男'?.72:1.08;let end=false;const fin=()=>{if(!end){end=true;clearTimeout(t);res(true)}};const t=setTimeout(fin,4000+text.length*650/rate);u.onend=fin;u.onerror=fin;this._u=u;speechSynthesis.speak(u)})},
