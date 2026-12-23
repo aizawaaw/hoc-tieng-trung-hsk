@@ -11,7 +11,7 @@ const sample=(a,n,r)=>shuffle(a,r).slice(0,n);
 
 /* ---------- lưu tiến độ ---------- */
 const KEY='hsk9';
-const blank=()=>({v:1,lv:1,persona:'',srs:{},days:{},exams:[],done:{},py:true,rate:.9,theme:'',goal:20,draft:null});
+const blank=()=>({v:1,lv:1,persona:'',srs:{},days:{},exams:[],done:{},py:true,rate:.9,theme:'',fs:1,goal:20,draft:null});
 let S=blank();
 try{S=Object.assign(blank(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Trình duyệt không cho lưu tiến độ.')}}
@@ -47,7 +47,8 @@ case'儿':return 'ér';
 case'了':return /^(不|得)$/.test(p)&&edge?'liǎo':'le'}}
 function seg(t){const out=[];for(const m of t.matchAll(/[\u3400-\u9fff]+|[^\u3400-\u9fff]+/g)){if(/[\u3400-\u9fff]/.test(m[0]))out.push(...segHan(m[0]));else out.push([m[0]])}out.forEach((x,i)=>{if(x[1]&&x[0].length==1){const s=sound(out,i);if(s)x[2]=s}});return out}
 /* chữ Hán bấm tra được, kèm pinyin nếu bật */
-function zh(t,py=S.py,click=true){return seg(t).map(([w,e,s])=>{if(e===undefined)return esc(w).replace(/\n/g,'<br>');const a=click&&e?` class="w" data-w="${esc(w)}"`:'';return py&&e?`<ruby${a}>${w}<rt>${esc(s||e.py)}</rt></ruby>`:`<span${a}>${w}</span>`}).join('')}
+/* py: 'a' = theo cài đặt (ẩn bằng CSS), true = luôn hiện, false = không có */
+function zh(t,py='a',click=true){return seg(t).map(([w,e,s])=>{if(e===undefined)return esc(w).replace(/\n/g,'<br>');const k=[click&&e?'w':'',py==='a'?'ap':''].filter(Boolean).join(' '),a=(k?` class="${k}"`:'')+(click&&e?` data-w="${esc(w)}"`:'');return py&&e?`<ruby${a}>${w}<rt>${esc((s||e.py).split('/')[0])}</rt></ruby>`:`<span${a}>${w}</span>`}).join('')}
 const charPy=c=>(dict.get(c)?.py||'').toLowerCase();
 const plain=p=>p.normalize('NFD').replace(/[\u0300\u0301\u0304\u030c]/g,'').normalize('NFC').toLowerCase().replace(/[^a-zü]/g,'');
 

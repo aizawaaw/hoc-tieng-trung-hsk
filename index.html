@@ -6,7 +6,7 @@
 <title>Học tiếng Trung | HSK 1–9</title>
 <meta name="description" content="Luyện nghe, nói, đọc, viết và thi thử theo cấu trúc HSK mới, cấp 1 đến 9.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230d6b4c'/%3E%3Cpath d='M16 5v22M7 11h18v9H7z' fill='none' stroke='%23fff' stroke-width='2.6'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/app.css?v=20b693da">
 </head>
 <body>
 <a class="skip" href="#main">Đến nội dung</a>
@@ -15,16 +15,17 @@
 <nav id="nav" aria-label="Chính">
 <a href="#/">Trang chủ</a><a href="#/vocab">Từ vựng</a><a href="#/listen">Nghe</a><a href="#/speak">Nói</a><a href="#/read">Đọc</a><a href="#/write">Viết</a><a href="#/grammar">Ngữ pháp</a><a href="#/pinyin">Pinyin</a><a href="#/exam">Thi thử</a><a href="#/progress">Tiến độ</a>
 </nav>
-<button id="th" aria-label="Đổi nền sáng tối"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 010 16z" fill="currentColor"/></svg></button>
+<button id="th" aria-label="Hiển thị: cỡ chữ, pinyin, nền" aria-expanded="false" aria-controls="view"><b aria-hidden="true">Aa</b><span>Hiển thị</span></button>
+<div id="view" hidden><div class="vg" role="group" aria-label="Cỡ chữ"><b>Cỡ chữ</b><div><button data-v="fs" data-x="0.92">Nhỏ</button><button data-v="fs" data-x="1">Vừa</button><button data-v="fs" data-x="1.15">Lớn</button><button data-v="fs" data-x="1.3">Rất lớn</button></div></div><div class="vg" role="group" aria-label="Pinyin"><b>Pinyin</b><div><button data-v="py" data-x="1">Hiện</button><button data-v="py" data-x="0">Ẩn</button></div></div><div class="vg" role="group" aria-label="Nền"><b>Nền</b><div><button data-v="theme" data-x="">Theo máy</button><button data-v="theme" data-x="light">Sáng</button><button data-v="theme" data-x="dark">Tối</button></div></div></div>
 </header>
 <main id="main" tabindex="-1"><noscript>Trang này cần bật JavaScript.</noscript></main>
 <footer id="foot">Đề thi tự soạn, không phải đề chính thức. Dữ liệu: <a href="https://github.com/ofou/hsk">ofou/hsk</a> (MIT), <a href="https://github.com/ph0ngp/CVDICT">CVDICT</a> của Phong Phan (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.vi">CC BY-SA 4.0</a>, có chỉnh sửa), <a href="https://hanziwriter.org">Hanzi Writer</a> (MIT; nét chữ theo <a href="vendor/ARPHICPL.TXT">giấy phép Arphic</a>).</footer>
 <div id="pop" hidden></div><div id="toast" role="status"></div>
 <script>window.HSK={vocab:{},exam:{}}</script>
-<script src="data/vocab-1.js"></script><script src="data/vocab-2.js"></script><script src="data/vocab-3.js"></script><script src="data/vocab-4.js"></script><script src="data/vocab-5.js"></script><script src="data/vocab-6.js"></script><script src="data/vocab-7.js"></script>
-<script src="data/extra.js"></script><script src="data/chars.js"></script><script src="data/hand.js"></script><script src="data/workbook.js"></script><script src="data/grammar.js"></script><script src="data/grammar-vi.js"></script><script src="data/reading.js"></script><script src="data/skills.js"></script>
-<script src="data/exam/1.js"></script><script src="data/exam/2.js"></script><script src="data/exam/3.js"></script><script src="data/exam/4.js"></script><script src="data/exam/5.js"></script><script src="data/exam/6.js"></script><script src="data/exam/7.js"></script>
-<script src="vendor/hanzi-writer.min.js"></script>
-<script src="js/core.js"></script><script src="js/exam.js"></script><script src="js/pages.js"></script>
+<script src="data/vocab-1.js?v=262fb4f4"></script><script src="data/vocab-2.js?v=fa81caa7"></script><script src="data/vocab-3.js?v=b2412757"></script><script src="data/vocab-4.js?v=0b84abdb"></script><script src="data/vocab-5.js?v=3804c6f2"></script><script src="data/vocab-6.js?v=789f6695"></script><script src="data/vocab-7.js?v=5be3e632"></script>
+<script src="data/extra.js?v=82191fc6"></script><script src="data/chars.js?v=1955a001"></script><script src="data/hand.js?v=9d94f948"></script><script src="data/workbook.js?v=f68b7907"></script><script src="data/grammar.js?v=90fe68d7"></script><script src="data/grammar-vi.js?v=9847ba88"></script><script src="data/reading.js?v=be7dc4f7"></script><script src="data/skills.js?v=948b9674"></script>
+<script src="data/exam/1.js?v=6e4a1777"></script><script src="data/exam/2.js?v=91ceeaac"></script><script src="data/exam/3.js?v=d5491bfb"></script><script src="data/exam/4.js?v=646661d6"></script><script src="data/exam/5.js?v=88bc2f0a"></script><script src="data/exam/6.js?v=3824c845"></script><script src="data/exam/7.js?v=932e759f"></script>
+<script src="vendor/hanzi-writer.min.js?v=6d3f9a89"></script>
+<script src="js/core.js?v=f79b17bf"></script><script src="js/exam.js?v=c7cf7f77"></script><script src="js/pages.js?v=c9b238f6"></script>
 </body>
 </html>
