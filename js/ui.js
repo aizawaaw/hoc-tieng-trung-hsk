@@ -47,3 +47,14 @@ $('#find').onsubmit = e => e.preventDefault();
 addEventListener('pointerdown', e => { if (!e.target.closest('#find')) fr.hidden = true; });
 addEventListener('keydown', e => { if (e.key == 'Escape') { fr.hidden = true; drawer(false); } });
 addEventListener('hashchange', () => { fq.value = ''; fr.hidden = true; fq.blur(); });
+
+/* mèo đồng hành, tự vẽ. m: hi (chào), yay (vui), oops (an ủi), zzz (ngủ); peek: chỉ vẽ đầu để ló lên trên khung */
+function meo(m = 'hi', peek) {
+  const eyes = m == 'yay' ? '<path class="ey" d="M50 79q8-10 16 0M94 79q8-10 16 0"/>' : m == 'zzz' ? '<path class="ey" d="M50 76q8 7 16 0M94 76q8 7 16 0"/>'
+    : '<g class="bl"><ellipse class="dk" cx="58" cy="76" rx="6" ry="7.5"/><circle class="wh" cx="60" cy="73" r="2.4"/><ellipse class="dk" cx="102" cy="76" rx="6" ry="7.5"/><circle class="wh" cx="104" cy="73" r="2.4"/></g>';
+  const mouth = m == 'oops' ? '<path class="ln" d="M74 95q6-5 12 0"/>' : m == 'yay' ? '<path class="pk" style="stroke:#5b4247;stroke-width:3" d="M72 90h16q-1 11-8 11t-8-11z"/>' : '<path class="ln" d="M80 89q-4 7-10 3M80 89q4 7 10 3"/>';
+  const body = peek ? '' : '<path class="fu" d="M50 104q-12 34-6 58h72q6-24-6-58z"/><path class="sc" d="M44 108q36 20 72 0l1 11q-37 19-74 0z"/><circle class="go" cx="80" cy="127" r="7.5"/><ellipse class="fu" cx="62" cy="160" rx="13" ry="8"/><ellipse class="fu" cx="98" cy="160" rx="13" ry="8"/>';
+  const more = m == 'yay' ? '<path class="st" d="M12 40l3 8 8 3-8 3-3 8-3-8-8-3 8-3zM150 84l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>' : m == 'zzz' ? '<text x="138" y="34">z</text><text x="150" y="16" style="font-size:24px">z</text>' : '';
+  return `<svg class="cat" viewBox="0 0 160 ${peek ? 122 : 172}" aria-hidden="true">${body}<g class="hd"><path class="fu" d="M33 54L30 17q1-7 8-3l30 21z"/><path class="oo" d="M127 54l3-37q-1-7-8-3L92 35z"/><path class="pk" d="M40 42l-2-17 14 10zM120 42l2-17-14 10z"/><ellipse class="fu" cx="80" cy="74" rx="58" ry="46"/><path class="or" d="M92 30.500A56.5 44.5 0 01131 54q-15 8-29-5-9-8-10-18.500z"/>${eyes}<ellipse class="pk" cx="43" cy="90" rx="8.5" ry="5.5"/><ellipse class="pk" cx="117" cy="90" rx="8.5" ry="5.5"/><path class="dk" d="M76 84h8l-4 4.500z"/>${mouth}</g>${more}</svg>`;
+}
+const peek = (m, html) => `<div class="peek">${meo(m, 1)}<svg class="paws cat" viewBox="0 0 160 30" aria-hidden="true"><ellipse class="fu" cx="46" cy="15" rx="15" ry="11"/><ellipse class="fu" cx="114" cy="15" rx="15" ry="11"/><path class="ln" d="M42 19v4M50 19v4M110 19v4M118 19v4"/></svg>${html}</div>`;
